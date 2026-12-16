@@ -322,37 +322,37 @@ jobs:
           script: |
             mkdir -p shots
             adb wait-for-device
-            adb shell wm size 1080x2400 >> shots/log.txt 2>&1
-            adb shell wm density 440 >> shots/log.txt 2>&1
+            adb shell wm size 1170x2532 >> shots/log.txt 2>&1
+            adb shell wm density 480 >> shots/log.txt 2>&1
             adb shell wm size >> shots/log.txt 2>&1
             adb install -r apk/hallaha-debug.apk >> shots/log.txt 2>&1
             adb shell am start -n com.hamo.hallaha/.MainActivity --es tab ask
             sleep 14
             adb exec-out screencap -p > shots/light-ask.png
-            adb shell am start -S -n com.hamo.hallaha/.MainActivity --es tab ask --es demo miss
-            sleep 12
-            adb exec-out screencap -p > shots/light-ask-miss.png
-            adb shell input touchscreen swipe 320 1024 320 320 500 >> shots/log.txt 2>&1
-            sleep 3
-            adb exec-out screencap -p > shots/light-ask-miss-scrolled.png
             adb shell am start -S -n com.hamo.hallaha/.MainActivity --es tab ask --es demo hit
             sleep 12
             adb exec-out screencap -p > shots/light-ask-hit.png
+            adb shell am start -S -n com.hamo.hallaha/.MainActivity --es tab ask --es demo miss
+            sleep 12
+            adb exec-out screencap -p > shots/light-ask-miss.png
+            adb shell input touchscreen swipe 585 1900 585 500 500 >> shots/log.txt 2>&1
+            sleep 3
+            adb exec-out screencap -p > shots/light-ask-miss-scrolled.png
             adb shell am start -S -n com.hamo.hallaha/.MainActivity --es tab bank
             sleep 12
             adb exec-out screencap -p > shots/light-bank.png
-            adb shell am start -S -n com.hamo.hallaha/.MainActivity --es tab about
-            sleep 12
-            adb exec-out screencap -p > shots/light-about.png
-            adb shell input touchscreen swipe 320 1024 320 300 500 >> shots/log.txt 2>&1
-            sleep 3
-            adb exec-out screencap -p > shots/light-about-scrolled.png
             adb shell am start -S -n com.hamo.hallaha/.MainActivity --es tab qureo
             sleep 12
             adb exec-out screencap -p > shots/light-qureo.png
             adb shell am start -S -n com.hamo.hallaha/.MainActivity --es tab qureo --es autotest 1
             sleep 16
             adb exec-out screencap -p > shots/light-qureo-test.png
+            adb shell am start -S -n com.hamo.hallaha/.MainActivity --es tab about
+            sleep 12
+            adb exec-out screencap -p > shots/light-about.png
+            adb shell input touchscreen swipe 585 1900 585 500 500 >> shots/log.txt 2>&1
+            sleep 3
+            adb exec-out screencap -p > shots/light-about-scrolled.png
             adb shell am start -S -n com.hamo.hallaha/.MainActivity --es tab ask --es demo hit --es theme dark
             sleep 12
             adb exec-out screencap -p > shots/dark-ask-hit.png
@@ -362,6 +362,12 @@ jobs:
             adb shell am start -S -n com.hamo.hallaha/.MainActivity --es tab qureo --es theme dark
             sleep 12
             adb exec-out screencap -p > shots/dark-qureo.png
+            adb shell am start -S -n com.hamo.hallaha/.MainActivity --es tab ask --es theme dark
+            sleep 12
+            adb exec-out screencap -p > shots/dark-ask.png
+            adb shell am start -S -n com.hamo.hallaha/.MainActivity --es tab about --es theme dark
+            sleep 12
+            adb exec-out screencap -p > shots/dark-about.png
 
       - name: Save the screenshots into the repo
         if: always()
