@@ -123,3 +123,7 @@ Physical size: 320x640
 Override size: 640x1280
 Performing Streamed Install
 Success
+Physical size: 320x640
+Override size: 640x1280
+Performing Streamed Install
+Success
