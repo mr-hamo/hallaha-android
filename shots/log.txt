@@ -132,3 +132,5 @@ Override size: 390x844
 Physical density: 160
 Performing Streamed Install
 Success
+Performing Streamed Install
+Success
