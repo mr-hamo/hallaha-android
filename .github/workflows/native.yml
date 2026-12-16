@@ -317,15 +317,12 @@ jobs:
           api-level: 29
           target: default
           arch: x86_64
+          profile: pixel_5
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: |
             mkdir -p shots
             adb wait-for-device
-            adb shell wm size 390x844 >> shots/log.txt 2>&1
-            adb shell wm density 160 >> shots/log.txt 2>&1
-            adb shell wm size >> shots/log.txt 2>&1
-            adb shell wm density >> shots/log.txt 2>&1
             adb install -r apk/hallaha-debug.apk >> shots/log.txt 2>&1
             adb shell am start -n com.hamo.hallaha/.MainActivity --es tab ask
             sleep 14
@@ -336,7 +333,7 @@ jobs:
             adb shell am start -S -n com.hamo.hallaha/.MainActivity --es tab ask --es demo miss
             sleep 12
             adb exec-out screencap -p > shots/light-ask-miss.png
-            adb shell input touchscreen swipe 195 700 195 220 600 >> shots/log.txt 2>&1
+            adb shell input touchscreen swipe 540 1900 540 500 600 >> shots/log.txt 2>&1
             sleep 3
             adb exec-out screencap -p > shots/light-ask-miss-scrolled.png
             adb shell am start -S -n com.hamo.hallaha/.MainActivity --es tab bank
@@ -351,7 +348,7 @@ jobs:
             adb shell am start -S -n com.hamo.hallaha/.MainActivity --es tab about
             sleep 12
             adb exec-out screencap -p > shots/light-about.png
-            adb shell input touchscreen swipe 195 700 195 220 600 >> shots/log.txt 2>&1
+            adb shell input touchscreen swipe 540 1900 540 500 600 >> shots/log.txt 2>&1
             sleep 3
             adb exec-out screencap -p > shots/light-about-scrolled.png
             adb shell am start -S -n com.hamo.hallaha/.MainActivity --es tab ask --es demo hit --es theme dark
