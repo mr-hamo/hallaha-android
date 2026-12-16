@@ -127,3 +127,8 @@ Physical size: 320x640
 Override size: 640x1280
 Performing Streamed Install
 Success
+Physical size: 320x640
+Override size: 390x844
+Physical density: 160
+Performing Streamed Install
+Success
